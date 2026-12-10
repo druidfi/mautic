@@ -37,12 +37,12 @@ RUN composer require --no-interaction --no-progress --no-scripts \
     druidfi/mautic-bounce-webhook-bundle
 
 # Do HOTFIX updates with Composer
-RUN composer update --no-interaction --no-progress --no-scripts \
-    "symfony/*" \
-    twig/twig
+#RUN composer update --no-interaction --no-progress --no-scripts \
+#    "symfony/*" \
+#    twig/twig
 
 # Use this to check open security updates with "make bake" locally
-#RUN composer audit --abandoned=ignore
+RUN composer audit --abandoned=ignore
 
 # NOTE: This must be last step
 # Make sure var folder is empty
