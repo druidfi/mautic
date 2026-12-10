@@ -37,6 +37,14 @@ RUN composer require --no-interaction --no-progress --no-scripts \
     druidfi/mautic-bounce-webhook-bundle
 
 # Do HOTFIX updates with Composer
+# robrichards/xmlseclibs: every 3.x release has open advisories and 4.x is unsupported, but
+# javer/lightsaml 1.9.0 (via mautic/core-lib -> javer/sp-bundle) still requires ^3.0, also in
+# Mautic 7.3.0. Inline alias forces 5.x while satisfying ^3.0. Remove once upstream allows ^5.
+# Note: 5.x only accepts SHA-2 signatures and AES-GCM/RSA-OAEP encrypted assertions by default,
+# so SAML IdPs that sign with SHA-1 or encrypt with AES-CBC/RSA-1.5 will be rejected.
+RUN composer require -W --no-interaction --no-progress --no-scripts \
+    "robrichards/xmlseclibs:5.0.0 as 3.1.5"
+
 #RUN composer update --no-interaction --no-progress --no-scripts \
 #    "symfony/*" \
 #    twig/twig
